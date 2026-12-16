@@ -72,7 +72,6 @@ Two samples = two batches (donor + condition). Batch is confounded with conditio
 14. **Final annotation (9 clusters, res=0.5):** Hepatocytes, Hepatocytes (Zone 1), Hepatocytes (Zone 2), Hepatocytes (Zone 3), Endothelial, HSCs, Macrophages, Immune (T/NK/B) cells, Cholangiocytes.
 15. **Dot plot** of marker genes per annotated cell type.
 16. **CYP expression:** dot plot of `CYP2D6`, `CYP2B6`, `CYP2E1`, `CYP1A2`, `CYP3A4` across cell types; violin plots Healthy vs Fibrosis; CYP-positive fraction and violin plots within hepatocyte clusters.
-17. **Composition:** bar plot of cell-type proportions per condition.
 
 ## 4. Results
 
