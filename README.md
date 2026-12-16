@@ -8,15 +8,15 @@ Final project, Single-cell transcriptomics (MSU Faculty of Biology, Fall 2026).
 - **Publication:** Watson BR, Paul B, Rahman RU, et al. Spatial transcriptomics of healthy and fibrotic human liver at single-cell resolution. *Nat Commun*. 2025;16(1):319. PMID: 39747812.
 - **Technology:** snRNA-seq, 10x Genomics, Illumina NextSeq 500.
 - **Subset used:** two representative samples from the 40-sample series:
-  - `6854-13` — Healthy (donor 1, AM042, female, 51–60 years)
-  - `6854-32` — Fibrosis F4 (donor 4, AM031, male, 51–60 years)
+  - `6854-13` - Healthy (donor 1, AM042, female, 51–60 years)
+  - `6854-32` - Fibrosis F4 (donor 4, AM031, male, 51–60 years)
 - **Files:** raw Cell Ranger output (`matrix.mtx.gz`, `barcodes.tsv.gz`, `features.tsv.gz`) from the GEO archive `GSE210077_RAW.tar`.
 - **Size:** raw matrices contain 2 082 996 barcodes (Healthy) and 1 075 899 barcodes (Fibrosis), 3 158 895 total, 75 777 genes. After empty-droplet removal, QC, and doublet removal: **9 786 nuclei** (5 301 Healthy, 4 485 Fibrosis).
 - **Why only two samples:** to keep the analysis tractable in Colab while retaining a direct Healthy vs Fibrosis comparison. 
 
 ## 2. Why this dataset
 
-The liver is the primary site of drug metabolism, and my Master's research is in pharmacogenetics — genotyping cytochrome P450 genes (mainly `CYP2D6` and `CYP2B6`) and predicting drug-metabolism phenotypes. This dataset lets me ask a question directly relevant to that work: **are CYP genes expressed specifically in hepatocytes, and does their expression change in fibrotic injury?**
+The liver is the primary site of drug metabolism, and my Master's research is in pharmacogenetics - genotyping cytochrome P450 genes (mainly `CYP2D6` and `CYP2B6`) and predicting drug-metabolism phenotypes. This dataset lets me ask a question directly relevant to that work: **are CYP genes expressed specifically in hepatocytes, and does their expression change in fibrotic injury?**
 
 The original publication focused on spatial zonation and fibrotic remodeling using MERFISH + snRNA-seq. Re-analysing the snRNA-seq part with a standard Scanpy pipeline lets me:
 
@@ -28,7 +28,7 @@ The original publication focused on spatial zonation and fibrotic remodeling usi
 
 - **Tissue:** human liver, healthy margins of surgical resections and fibrotic (F4 cirrhosis) tissue.
 - **Conditions:** Healthy vs Fibrosis F4.
-- **Expected cell types (from literature, before analysis):** hepatocytes (zones 1–3), macrophages (Kupffer cells), hepatic stellate cells (HSCs), endothelial cells, cholangiocytes, T/NK cells, neutrophils.
+- **Expected cell types (from literature, before analysis):** hepatocytes (zones 1-3), macrophages (Kupffer cells), hepatic stellate cells (HSCs), endothelial cells, cholangiocytes, T/NK cells, neutrophils.
 
 ### Expected markers (prior)
 
@@ -77,7 +77,7 @@ Two samples = two batches (donor + condition). Batch is confounded with conditio
 
 - **Cell-type atlas:** UMAP shows clear separation of hepatocytes, macrophages, HSCs, endothelial cells, T/NK cells, cholangiocytes. Hepatocytes split into several clusters corresponding to zone-like/metabolic states, consistent with Watson et al.
 - **CYP450 expression:** dot plot confirms that `CYP2D6`, `CYP2B6`, `CYP2E1`, `CYP1A2` and `CYP3A4` are expressed predominantly in hepatocytes, as expected for drug-metabolizing enzymes.
-- **CYP zonation within hepatocytes:** fraction of CYP-positive cells differs by cluster — `CYP1A2`, `CYP2E1` and `CYP3A4` peak in Zone 3-like cells (43.0%, 89.7%, 87.8%), `CYP2B6` is highest in Zone 2-like cells (71.6%), `CYP3A4` drops in Zone 2 (22.0%); `CYP2D6` is low across all clusters (5–40%), consistent with weak nuclear detection in snRNA-seq.
+- **CYP zonation within hepatocytes:** fraction of CYP-positive cells differs by cluster - `CYP1A2`, `CYP2E1` and `CYP3A4` peak in Zone 3-like cells (43.0%, 89.7%, 87.8%), `CYP2B6` is highest in Zone 2-like cells (71.6%), `CYP3A4` drops in Zone 2 (22.0%); `CYP2D6` is low across all clusters (5–40%), consistent with weak nuclear detection in snRNA-seq.
 - **Fibrosis effect:** violin plots show a trend toward lower expression of `CYP2E1` and `CYP3A4` in fibrosis compared with healthy liver, consistent with impaired drug metabolism in chronic liver injury.
 - **Comparison with Watson et al. (2025):** major cell types agree; the authors additionally resolved spatial zonation and fibrotic hepatocyte states using MERFISH, which snRNA-seq alone cannot fully reproduce.
 
@@ -85,9 +85,9 @@ Two samples = two batches (donor + condition). Batch is confounded with conditio
 
 - **Data:** download `GSE210077_RAW.tar` from GEO, extract files for `6854-13` and `6854-32` into `data/raw/6854-13/` and `data/raw/6854-32/` as `matrix.mtx.gz`, `barcodes.tsv.gz`, `features.tsv.gz`.
 - **Order of notebooks:**
-  1. `01_loading_qc.ipynb` — loading, knee plots, QC, Scrublet → `liver_qc.h5ad`
-  2. `02_norm_pca.ipynb` — normalization, HVG, PCA, Harmony, Leiden → `liver_clustered.h5ad`
-  3. `03_annotation.ipynb` — markers, annotation, CYP analysis, composition → `liver_final.h5ad`
+  1. `01_loading_qc.ipynb` - loading, knee plots, QC, Scrublet → `liver_qc.h5ad`
+  2. `02_norm_pca.ipynb` - normalization, HVG, PCA, Harmony, Leiden → `liver_clustered.h5ad`
+  3. `03_annotation.ipynb` - markers, annotation, CYP analysis, composition → `liver_final.h5ad`
 - **Seed:** `random_state=42` for PCA, neighbors, UMAP, Leiden.
 - **Figures:** saved in `figures/` (knee plots, QC distributions, UMAP by cluster/condition, marker dot plot, CYP dot plot, CYP violin plots by condition and by hepatocyte cluster, composition bar plot).
 
